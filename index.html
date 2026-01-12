@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRADERS 77 - Demo Casino Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="logo">
+                    <h1>ASTRADERS <span class="highlight">77</span></h1>
+                    <p class="tagline">Best Online Cricket & Casino</p>
+                </div>
+                
+                <nav class="main-nav">
+                    <a href="#" class="nav-link"><i class="fas fa-dice"></i> Crash</a>
+                    <a href="#" class="nav-link">Sports Book</a>
+                    <a href="#" class="nav-link">Lottery</a>
+                    <a href="#" class="nav-link active">Exchange</a>
+                    <a href="#" class="nav-link">Live Casino</a>
+                    <a href="#" class="nav-link">Slot</a>
+                    <a href="#" class="nav-link">Fantasy Games</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="matka-banner">
+                        <i class="fas fa-play-circle"></i>
+                        Play our new Matka
+                    </div>
+                    <div class="login-section">
+                        <input type="text" placeholder="Username*" class="input-field">
+                        <input type="password" placeholder="Password*" class="input-field">
+                        <button class="btn-login" onclick="openLoginModal()">LOGIN</button>
+                        <button class="btn-demo">DEMO</button>
+                    </div>
+                    <button class="btn-apk"><i class="fas fa-download"></i> APK</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">Login</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" placeholder="Enter Username" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" placeholder="Enter Password" class="form-input" id="loginPassword" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="ageConfirm" required>
+                    <label for="ageConfirm">
+                        I am at least <span class="highlight-red">18 years</span> of age and I have read, accept and agree to the 
+                        <a href="#" class="modal-link">Terms and Conditions</a>, 
+                        <a href="#" class="modal-link">Responsible Gaming</a>, 
+                        <a href="#" class="modal-link">GamCare</a>, 
+                        <a href="#" class="modal-link">Gambling Therapy</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-modal-login">Login</button>
+                <div class="modal-divider">
+                    <span>or</span>
+                </div>
+                <button type="button" class="btn-modal-demo" onclick="showDemoNotification()">Request a Demo</button>
+                <p class="modal-footer-text">
+                    This site is protected by reCAPTCHA and the Google 
+                    <a href="#" class="modal-link">Privacy Policy</a> and 
+                    <a href="#" class="modal-link">Terms of Service</a> apply.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Sidebar Left -->
+        <aside class="sidebar-left">
+            <div class="upcoming-fixture">
+                <h3><i class="fas fa-clock"></i> Upcoming Fixture</h3>
+                <div class="fixture-item">
+                    <p class="fixture-title">Hryban, Vadym - Naz...</p>
+                    <p class="fixture-time">13/01/2026 01:05:00 (UTC+03:30)</p>
+                </div>
+            </div>
+
+            <div class="racing-sports">
+                <h3>Racing Sports</h3>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-horse"></i> Horse Racing
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-dog"></i> Greyhound Racing
+                </a>
+            </div>
+
+            <div class="all-sports">
+                <h3>All Sports</h3>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-landmark"></i> Politics<span class="count">(1)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-baseball-ball"></i> Cricket<span class="count">(18)</span>
+                </a>
+                <a href="#" class="sport-item active">
+                    <i class="fas fa-football-ball"></i> Football<span class="count">(104)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-table-tennis"></i> Tennis<span class="count">(177)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-table-tennis"></i> Table Tennis<span class="count">(109)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-shuttlecock"></i> Badminton
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-futbol"></i> Esoccer<span class="count">(42)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-basketball-ball"></i> Basketball<span class="count">(98)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-volleyball-ball"></i> Volleyball<span class="count">(55)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-bowling-ball"></i> Snooker<span class="count">(3)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-hockey-puck"></i> Ice Hockey<span class="count">(21)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-gamepad"></i> E Games<span class="count">(19)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-running"></i> Futsal<span class="count">(2)</span>
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-hand-rock"></i> Handball
+                </a>
+                <a href="#" class="sport-item">
+                    <i class="fas fa-running"></i> Kabaddi
+                </a>
+            </div>
+
+            <div class="finance-headline">
+                <i class="fas fa-newspaper"></i>
+                <div>
+                    <strong>Finance headline</strong>
+                    <p>Indian Inflation...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Scrollable Promotional Banner -->
+            <div class="promo-carousel">
+                <button class="carousel-btn prev" onclick="scrollPromoCarousel(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="promo-slides">
+                    <div class="promo-slide">
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&h=400&fit=crop" alt="Serie A">
+                        <div class="promo-overlay">
+                            <div class="promo-content">
+                                <h3>SERIE A | LA LIGA</h3>
+                                <p class="promo-subtitle">ROUND 20 - ROUND 19</p>
+                                <div class="promo-matches">
+                                    <div class="promo-match">
+                                        <span class="match-date">13TH JAN | 01:15 AM</span>
+                                        <h4>JUVENTUS<br>VS CREMONESE</h4>
+                                    </div>
+                                    <div class="promo-match">
+                                        <span class="match-date">13TH JAN | 01:30 AM</span>
+                                        <h4>SEVILLA<br>VS CELTA VIGO</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="promo-slide">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=400&fit=crop" alt="SA20">
+                        <div class="promo-overlay">
+                            <div class="promo-content">
+                                <h3>SA20 2025-26</h3>
+                                <p class="promo-subtitle">LIVE NOW - 8:00 PM</p>
+                                <div class="promo-matches">
+                                    <div class="promo-match">
+                                        <h4>PRETORIA CAPITALS<br>VS<br>MI CAPE TOWN</h4>
+                                        <p class="venue">SUPERSPORT PARK, CENTURION</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="promo-slide">
+                        <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=1200&h=400&fit=crop" alt="Women Premier League">
+                        <div class="promo-overlay">
+                            <div class="promo-content">
+                                <h3>WOMEN'S PREMIER LEAGUE</h3>
+                                <p class="promo-subtitle">LIVE MATCHES</p>
+                                <div class="promo-matches">
+                                    <div class="promo-match">
+                                        <h4>RCB WOMEN<br>VS<br>UP WARRIORZ WOMEN</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="promo-slide">
+                        <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&h=400&fit=crop" alt="Big Bash">
+                        <div class="promo-overlay">
+                            <div class="promo-content">
+                                <h3>BIG BASH LEAGUE</h3>
+                                <p class="promo-subtitle">EXCITING MATCHES</p>
+                                <div class="promo-matches">
+                                    <div class="promo-match">
+                                        <span class="match-date">14TH DEC | 14:45</span>
+                                        <h4>TWENTY20 BIG BASH</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    <div class="promo-slide">
+                        <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200&h=400&fit=crop" alt="Live Casino">
+                        <div class="promo-overlay">
+                            <div class="promo-content">
+                                <h3>LIVE CASINO GAMES</h3>
+                                <p class="promo-subtitle">PLAY WITH REAL DEALERS</p>
+                                <div class="promo-matches">
+                                    <div class="promo-match">
+                                        <h4>ROULETTE | BLACKJACK<br>BACCARAT | POKER</h4>
+                                        <p class="venue">AVAILABLE 24/7</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                </div>
+                <button class="carousel-btn next" onclick="scrollPromoCarousel(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="banner-content">
+                    <h2 class="banner-title">INTRODUCING THE WORLD FIRST EVER LIVE RESULT DRAW</h2>
+                    <p class="banner-subtitle">100% TRUSTED LIVE DRAW IN MATKA</p>
+                    <p class="banner-subtitle">EVERY HOUR OPEN AND CLOSE DRAW</p>
+                    
+                    <div class="matka-markets">
+                        <button class="market-btn">LORDS</button>
+                        <button class="market-btn">RIGA</button>
+                        <button class="market-btn">ASIA</button>
+                        <button class="market-btn">TAJ</button>
+                        <button class="market-btn">GULF</button>
+                        <button class="market-btn">DIAMOND</button>
+                        <button class="market-btn">WORLD</button>
+                    </div>
+                    
+                    <p class="banner-info">DAILY OPEN & CLOSE DRAWS, LIVE DEALER ANNOUNCEMENTS - PLAY AND WIN IN REAL TIME!</p>
+                </div>
+                <div class="banner-image">
+                    <img src="https://via.placeholder.com/500x300/333/fff?text=Matka+Market" alt="Matka Market">
+                </div>
+            </div>
+
+            <!-- Sports Navigation -->
+            <div class="sports-nav">
+                <button class="sport-nav-btn active">
+                    <i class="fas fa-baseball-ball"></i> Cricket
+                </button>
+                <button class="sport-nav-btn">
+                    <i class="fas fa-football-ball"></i> Football
+                </button>
+                <button class="sport-nav-btn">
+                    <i class="fas fa-table-tennis"></i> Tennis
+                </button>
+                <button class="sport-nav-btn">
+                    <i class="fas fa-table-tennis"></i> Table Tennis
+                </button>
+                <button class="sport-nav-btn">
+                    <i class="fas fa-futbol"></i> Esoccer
+                </button>
+                <button class="sport-nav-btn">
+                    <i class="fas fa-horse"></i> Horse Racing
+                </button>
+                <button class="sport-nav-btn">
+                    <i class="fas fa-dog"></i> Greyhound Racing
+                </button>
+            </div>
+
+            <!-- Matches List -->
+            <div class="matches-section">
+                <div class="section-header">
+                    <div class="section-tabs">
+                        <button class="tab-btn">
+                            <i class="fas fa-baseball-ball"></i> Cricket
+                        </button>
+                    </div>
+                    <div class="bet-type-tabs">
+                        <span class="bet-type active">Live</span>
+                        <span class="bet-type">Super Over 2</span>
+                    </div>
+                </div>
+
+                <!-- Match Item 1 -->
+                <div class="match-item live">
+                    <div class="match-info">
+                        <span class="live-badge">Live</span>
+                        <div class="match-details">
+                            <p class="match-name">Royal Challengers Bengaluru W v UP Warriorz W</p>
+                            <p class="league-name">(Womens Premier League)</p>
+                        </div>
+                        <div class="match-icons">
+                            <i class="fas fa-chart-line"></i>
+                            <i class="far fa-star"></i>
+                            <i class="fas fa-bookmark"></i>
+                            <i class="fas fa-tv"></i>
+                        </div>
+                    </div>
+                    <div class="odds-section">
+                        <div class="odds-header">
+                            <span>1</span>
+                            <span>X</span>
+                            <span>2</span>
+                        </div>
+                        <div class="odds-values">
+                            <div class="odds-group">
+                                <button class="odds-btn back">1.02</button>
+                                <button class="odds-btn lay">1.03</button>
+                            </div>
+                            <div class="odds-group disabled">
+                                <button class="odds-btn" disabled>—</button>
+                                <button class="odds-btn" disabled>—</button>
+                            </div>
+                            <div class="odds-group">
+                                <button class="odds-btn back">44</button>
+                                <button class="odds-btn lay">50</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Item 2 -->
+                <div class="match-item live">
+                    <div class="match-info">
+                        <span class="live-badge">Live</span>
+                        <div class="match-details">
+                            <p class="match-name">Pretoria Capitals v MI Cape Town</p>
+                            <p class="league-name">(SA20)</p>
+                        </div>
+                        <div class="match-icons">
+                            <i class="fas fa-chart-line"></i>
+                            <i class="far fa-star"></i>
+                            <i class="fas fa-bookmark"></i>
+                            <i class="fas fa-tv"></i>
+                        </div>
+                    </div>
+                    <div class="odds-section">
+                        <div class="odds-header">
+                            <span>1</span>
+                            <span>X</span>
+                            <span>2</span>
+                        </div>
+                        <div class="odds-values">
+                            <div class="odds-group">
+                                <button class="odds-btn back">3.25</button>
+                                <button class="odds-btn lay">3.3</button>
+                            </div>
+                            <div class="odds-group disabled">
+                                <button class="odds-btn" disabled>—</button>
+                                <button class="odds-btn" disabled>—</button>
+                            </div>
+                            <div class="odds-group">
+                                <button class="odds-btn back">1.43</button>
+                                <button class="odds-btn lay">1.45</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Item 3 -->
+                <div class="match-item live">
+                    <div class="match-info">
+                        <span class="live-badge">Live</span>
+                        <div class="match-details">
+                            <p class="match-name">TKR XI v SNP XI</p>
+                            <p class="league-name">(TS XI)</p>
+                        </div>
+                        <div class="match-icons">
+                            <i class="far fa-star"></i>
+                            <i class="fas fa-bookmark"></i>
+                        </div>
+                    </div>
+                    <div class="odds-section">
+                        <div class="odds-values locked">
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                            <div class="odds-group disabled">
+                                <button class="odds-btn" disabled>—</button>
+                                <button class="odds-btn" disabled>—</button>
+                            </div>
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Item 4 -->
+                <div class="match-item live">
+                    <div class="match-info">
+                        <span class="live-badge">Live</span>
+                        <div class="match-details">
+                            <p class="match-name">Sri Lanka T10 v New Zealand T10</p>
+                            <p class="league-name">(Virtual Cricket League)</p>
+                        </div>
+                        <div class="match-icons">
+                            <i class="fas fa-desktop"></i>
+                            <i class="far fa-star"></i>
+                            <i class="fas fa-tv"></i>
+                        </div>
+                    </div>
+                    <div class="odds-section">
+                        <div class="odds-values locked">
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                            <div class="odds-group disabled">
+                                <button class="odds-btn" disabled>—</button>
+                                <button class="odds-btn" disabled>—</button>
+                            </div>
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Item 5 -->
+                <div class="match-item live">
+                    <div class="match-info">
+                        <span class="live-badge">Live</span>
+                        <div class="match-details">
+                            <p class="match-name">Pakistan T10 v Sri Lanka T10</p>
+                            <p class="league-name">(Virtual Cricket League)</p>
+                        </div>
+                        <div class="match-icons">
+                            <i class="fas fa-desktop"></i>
+                            <i class="far fa-star"></i>
+                            <i class="fas fa-tv"></i>
+                        </div>
+                    </div>
+                    <div class="odds-section">
+                        <div class="odds-values locked">
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                            <div class="odds-group disabled">
+                                <button class="odds-btn" disabled>—</button>
+                                <button class="odds-btn" disabled>—</button>
+                            </div>
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Item 6 -->
+                <div class="match-item live">
+                    <div class="match-info">
+                        <span class="live-badge">Live</span>
+                        <div class="match-details">
+                            <p class="match-name">Rajasthan Royals XI v Kolkata Knight Riders XI</p>
+                            <p class="league-name">(T10 XI)</p>
+                        </div>
+                        <div class="match-icons">
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="odds-section">
+                        <div class="odds-values locked">
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                            <div class="odds-group disabled">
+                                <button class="odds-btn" disabled>—</button>
+                                <button class="odds-btn" disabled>—</button>
+                            </div>
+                            <div class="odds-group">
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                                <button class="odds-btn locked"><i class="fas fa-lock"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar Right -->
+        <aside class="sidebar-right">
+            <div class="winner-announcement">
+                <h3>Winner Announcement</h3>
+                <div class="winner-item">
+                    <span class="username">Lo****</span>
+                    <span class="amount">89,75,000</span>
+                    <span class="date">11/01/2026 01:13</span>
+                </div>
+                <div class="winner-item">
+                    <span class="username">99****</span>
+                    <span class="amount">76,30,075</span>
+                    <span class="date">11/01/2026 00:00</span>
+                </div>
+                <div class="winner-item">
+                    <span class="username">Tr****</span>
+                    <span class="amount">7,18,70,726</span>
+                    <span class="date">11/01/2026 23:23</span>
+                </div>
+            </div>
+
+            <div class="now-trending">
+                <h3>Now Trending</h3>
+                <div class="trending-card">
+                    <img src="https://via.placeholder.com/300x200/1a472a/fff?text=BEACH+ROULETTE" alt="Beach Roulette">
+                    <div class="card-overlay">
+                        <h4>BEACH ROULETTE</h4>
+                        <button class="play-btn">PLAY NOW</button>
+                        <span class="live-badge-small">LIVE CASINO GAME</span>
+                    </div>
+                </div>
+                
+                <div class="trending-card">
+                    <img src="https://via.placeholder.com/300x200/8b4513/fff?text=SICBO+3" alt="SicBo 3">
+                    <div class="card-overlay">
+                        <h4>SICBO 3</h4>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+
+                <div class="trending-card">
+                    <img src="https://via.placeholder.com/300x200/4a0e4e/fff?text=JetX" alt="JetX">
+                    <div class="card-overlay">
+                        <h4>JetX</h4>
+                        <button class="play-btn-small">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
